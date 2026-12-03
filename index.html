@@ -1,55 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Beyond the Ballot</title>
-    <link rel="stylesheet" href="styles.css?v=5">
-    <script src="script.js?v=5" defer></script>
-  </head>
-  <body>
-    <main>
-      <header><span>BEYOND THE BALLOT</span><span>UMD EDITION / 004</span>
-      </header>
-      <div id="ballot-view">
-      <h1><span>WHAT WOULD YOU</span><span>LIKE TO <strong>IMPROVE</strong></span><span>IN YOUR DAILY LIFE?</span>
-      </h1>
-      <p class="sub">We might have a solution for you. But first, make your choices.
-      </p>
-      <form autocomplete="off" id="ballot">
-        <div class="bar">01 / YOUR LIFE. YOUR PRIORITIES.
-        </div>
-        <p class="small">SELECT ALL THAT APPLY.
-        </p>
-        <div id="choices">
-        </div>
-        <div class="cta">
-          <button type="submit">SUBMIT MY BALLOT →
-          </button>
-          <button class="secondary" id="reset" type="button">Clear my choices
-          </button>
-          <p class="small">Your selected topics and submission time may be recorded anonymously for this class project. No name or student ID is collected.
-          </p>
-          <label class="small" style="display:block;margin:10px 0"><input id="consent" type="checkbox"/> Share my anonymous selections for project statistics (optional).
-          </label>
-          <p id="error" role="status">
-          </p>
-        </div>
-      </form>
-      <details id="paper">
-        <summary>Using the paper version? Open photo upload
-        </summary>
-        <p>Choose a photo to preview it locally, then select the same topics above and submit. No image is transmitted or automatically read.
-        </p>
-        <input accept="image/*" id="photo" type="file"/><img alt="Your selected ballot photo" id="preview" style="display:none;max-width:100%;max-height:300px;margin-top:12px"/>
-      </details>
-      </div>
-      <section id="result-view" hidden>
-        <section id="result" aria-live="polite"></section>
-        <p id="record-status" role="status"></p>
-        <button id="retry" type="button" hidden>Retry recording</button>
-        <button id="back" type="button" class="secondary">Back to my ballot</button>
-      </section>
-    </main>
-  </body>
-</html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Beyond the Ballot</title><style>
+:root{--paper:#f2efe6;--ink:#171717;--lime:#c2f142}*{box-sizing:border-box}body{margin:0;background:#252525;color:var(--ink);font-family:Arial,Helvetica,sans-serif}main{max-width:780px;margin:24px auto;background:var(--paper);padding:clamp(18px,5vw,42px);border:1px solid #111}header,footer,.bar{font: bold 12px monospace;letter-spacing:1px;display:flex;justify-content:space-between;gap:10px;border-bottom:3px solid;padding:10px 0}h1{font-family:Impact,'Arial Black',sans-serif;font-weight:1000;font-size:clamp(36px,8.4vw,83px);line-height:.93;letter-spacing:-.045em;margin:24px 0 14px}h1 span{display:block}h1 strong{display:inline-block;background:var(--lime);transform:rotate(-2deg);padding:3px 8px;font-size:1.23em}h2{font-size:clamp(23px,4vw,36px);line-height:1;margin:14px 0}p{line-height:1.45} .sub{font-style:italic;font-weight:bold}.bar{background:#171717;color:white;padding:12px;margin:22px 0 8px}.choice{display:flex;align-items:center;gap:12px;padding:13px 5px;border-bottom:1px solid #aaa;font-size:21px;font-weight:800;cursor:pointer}.choice input{appearance:none;width:32px;height:21px;border:2px solid #171717;border-radius:50%;flex-shrink:0;margin:0;background:white}.choice input:checked{background:white url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2021%22%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%2014%20Q8%2010%2013%205%20L8%2015%20Q13%209%2020%204%20L12%2016%20Q19%2010%2025%206%20L19%2016%20Q24%2012%2028%2010%22%20stroke%3D%22%23292929%22%20stroke-width%3D%221.65%22%20opacity%3D%22.9%22%2F%3E%3Cpath%20d%3D%22M6%2014%20L12%207%20M10%2015%20L19%206%20M15%2016%20L24%208%20M20%2016%20L27%2011%22%20stroke%3D%22%23555%22%20stroke-width%3D%22.65%22%20opacity%3D%22.65%22%2F%3E%3Cpath%20d%3D%22M7%2015%20L14%208%20M16%2015%20L24%2010%22%20stroke%3D%22%23111%22%20stroke-width%3D%22.65%22%20opacity%3D%22.7%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/100% 100% no-repeat;box-shadow:none}.choice input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #397500;outline-offset:3px}.reveal{background:#171717;color:white;padding:22px;margin:24px 0}.reveal b{color:var(--lime);font: bold 14px monospace}.cta{background:var(--lime);padding:20px;margin:24px 0}button{background:#171717;color:white;border:0;padding:13px 18px;font:bold 15px Arial;cursor:pointer;margin:5px 5px 5px 0}button.secondary{background:transparent;color:#171717;border:1px solid}a{color:#173d00;text-decoration:underline;overflow-wrap:anywhere}.resource{border-top:1px solid #444;padding:12px 0}.resource p{margin:5px 0}.small{font-size:12px}#result{margin:18px 0}footer{border-top:3px solid;border-bottom:0;display:block;line-height:1.5}input[type=file]{max-width:100%} @media(max-width:480px){main{margin:0}.choice{font-size:18px}}
+</style><main><header><span>BEYOND THE BALLOT</span><span>UMD EDITION / 004</span></header><h1><span>WHAT WOULD YOU</span><span>LIKE TO <strong>IMPROVE</strong></span><span>IN YOUR DAILY LIFE?</span></h1><p class="sub">We might have a solution for you. But first, make your choices.</p><form id="ballot"><div class="bar">01 / YOUR LIFE. YOUR PRIORITIES.</div><p class="small">SELECT ALL THAT APPLY.</p><div id="choices"></div><div class="cta"><button type="submit">SUBMIT MY BALLOT →</button><button type="button" class="secondary" id="reset">Clear my choices</button><p class="small">Your selected topics and submission time may be recorded anonymously for this class project. No name or student ID is collected.</p><label class="small" style="display:block;margin:10px 0"><input type="checkbox" id="consent"> Share my anonymous selections for project statistics (optional).</label><p id="error" role="status"></p></div></form><section id="result" aria-live="polite" hidden></section><details id="paper"><summary>Using the paper version? Open photo upload</summary><p>Choose a photo to preview it locally, then select the same topics above and submit. No image is transmitted or automatically read.</p><input id="photo" type="file" accept="image/*"><img id="preview" alt="Your selected ballot photo" style="display:none;max-width:100%;max-height:300px;margin-top:12px"></details></main><script>const topics={"Tuition": ["2026–27 UMD differential tuition", "University fee policy · 2026–27", "Full-time students in designated programs pay an additional $1,687 per semester. UMD offers a differential tuition grant to qualifying students.", "https://financialaid.umd.edu/resources-policies/differential-tuition-faqs"], "Housing": ["Maryland renter protections", "State law · October 1, 2026", "New rules address rental applications involving income-based housing subsidies and give eligible tenants an option to report positive rental payment history.", "https://dhcd.maryland.gov/news-stories/public-notices/2026-maryland-laws-impacting-housing-providers-will-take-effect-oct-1-2026"], "Transportation": ["Metro FY2027 budget", "Adopted April 23, 2026", "WMATA approved a budget that maintains fares and expands service, with additional bus and rail changes scheduled for December 2026.", "https://www.wmata.com/news/wmata-board-of-directors-adopts-fy2027-budget-with-expanded-service-and-no-fare-increase.html"], "Cost of Living": ["Minimum wage rules", "Maryland labor standards · 2026", "Maryland sets wage standards, and some counties have higher local minimum wages. Check the applicable rate for your workplace and any exceptions.", "https://labor.md.gov/labor/wages/wagehrfacts.shtml"], "Campus Resources": ["UMD student support and fees", "University policy · 2026–27", "Mandatory student fees help fund services including Shuttle-UM and sustainability initiatives. Review the fee breakdown to understand what your payment supports.", "https://www.academiccatalog.umd.edu/undergraduate/fees-expenses-financial-aid/explanation-fees/"], "Future Opportunities": ["Maryland apprenticeship incentives", "State program · launched January 28, 2026", "A $5 million initiative announced in January helps employers recruit and train registered apprentices. Payments go to eligible employers, not directly to students.", "https://www.labor.maryland.gov/whatsnews/govmoorelaunches5mincentiveprogramtoexpandmdapprenticeship.shtml"]};const SHEETS_ENDPOINT = 'PASTE_YOUR_WEB_APP_URL_HERE';
+const key='beyond-ballot-v2';const form=document.getElementById('ballot'),result=document.getElementById('result'),error=document.getElementById('error');for(const topic of Object.keys(topics)){const l=document.createElement('label');l.className='choice';const i=document.createElement('input');i.type='checkbox';i.name='issues';i.value=topic;l.append(i,document.createTextNode(topic));document.getElementById('choices').append(l)}function get(){return [...form.querySelectorAll('[name=issues]:checked')].map(x=>x.value)}function show(issues,msg){result.hidden=false;result.innerHTML='<div class="reveal"><b>02 / YOUR LIFE & PUBLIC POLICY</b><h2 style="font-size:clamp(32px,6vw,60px)">POLITICS CAN IMPROVE YOUR LIFE!</h2><p>Public policy can affect the issues you selected. Explore what recent decisions do, who they apply to, and what questions remain.</p></div><p class="small">'+msg+' · Sources reviewed December 2, 2026. This is a curated snapshot, not a live feed.</p>';for(const topic of issues){if(!topics[topic])continue;const [title,date,desc,url]=topics[topic];const div=document.createElement('article');div.className='resource';const tag=document.createElement('p');tag.className='small';tag.textContent=topic.toUpperCase()+' / '+date;const h=document.createElement('h2');h.textContent=title;const p=document.createElement('p');p.textContent=desc;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Read the official source ↗';div.append(tag,h,p,a);result.append(div)}const c=document.createElement('div');c.className='cta';c.innerHTML='<h2>START WITH A QUESTION.</h2><p>Read the original sources, compare perspectives, and consider what the policy means for you.</p><a href="https://www.usa.gov/voting" target="_blank" rel="noopener noreferrer">Explore nonpartisan civic information ↗</a>';result.append(c)}try{const d=JSON.parse(localStorage.getItem(key)||'null');if(Array.isArray(d)){for(const i of form.querySelectorAll('input'))i.checked=d.includes(i.value)}}catch{}let pending=null; let busy=false;
+form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const issues=get();if(!issues.length){error.textContent='Please choose at least one issue.';return}error.textContent='';let msg='Your choices are saved on this device.';try{localStorage.setItem(key,JSON.stringify(issues))}catch{msg='Choices are available for this session only.'}show(issues,msg);result.scrollIntoView({behavior:'smooth'});
+if(!document.getElementById('consent').checked)return;
+if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(SHEETS_ENDPOINT)){error.textContent='Anonymous recording is not configured yet. You can still explore resources.';return;}
+const source=location.hash==='#paper'||document.getElementById('photo').files.length?'Print':'Digital';const signature=JSON.stringify([issues,source]);
+try{pending=JSON.parse(localStorage.getItem('ballot-pending')||'null')}catch{}
+if(!pending||pending.signature!==signature){pending={signature,id:crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2)};try{localStorage.setItem('ballot-pending',JSON.stringify(pending))}catch{}}
+busy=true;const btn=form.querySelector('[type=submit]');btn.disabled=true;document.getElementById('reset').disabled=true;error.textContent='Sending anonymous selections…';
+try{const r=await fetch(SHEETS_ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({id:pending.id,issues,source}),redirect:'follow'});const d=await r.json();if(!r.ok||!d.ok)throw Error('Not confirmed');error.textContent='Anonymous selections recorded.';show(issues,'Anonymous selections recorded');}catch{error.textContent='Recording could not be confirmed. Submit again to retry; your resources remain available.';}finally{busy=false;btn.disabled=false;document.getElementById('reset').disabled=false;}
+});document.getElementById('reset').onclick=()=>{form.reset();try{localStorage.removeItem(key)}catch{}result.hidden=true;result.replaceChildren();error.textContent=''};let url;document.getElementById('photo').onchange=e=>{if(url)URL.revokeObjectURL(url);const img=document.getElementById('preview'),f=e.target.files[0];if(f){url=URL.createObjectURL(f);img.src=url;img.style.display='block'}else{img.removeAttribute('src');img.style.display='none'}};if(location.hash==='#paper')document.getElementById('paper').open=true;</script></html>
