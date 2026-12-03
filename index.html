@@ -4,13 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Beyond the Ballot</title>
-    <link rel="stylesheet" href="styles.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=5">
+    <script src="script.js?v=5" defer></script>
   </head>
   <body>
     <main>
       <header><span>BEYOND THE BALLOT</span><span>UMD EDITION / 004</span>
       </header>
+      <div id="ballot-view">
       <h1><span>WHAT WOULD YOU</span><span>LIKE TO <strong>IMPROVE</strong></span><span>IN YOUR DAILY LIFE?</span>
       </h1>
       <p class="sub">We might have a solution for you. But first, make your choices.
@@ -35,8 +36,6 @@
           </p>
         </div>
       </form>
-      <section aria-live="polite" hidden="" id="result">
-      </section>
       <details id="paper">
         <summary>Using the paper version? Open photo upload
         </summary>
@@ -44,6 +43,13 @@
         </p>
         <input accept="image/*" id="photo" type="file"/><img alt="Your selected ballot photo" id="preview" style="display:none;max-width:100%;max-height:300px;margin-top:12px"/>
       </details>
+      </div>
+      <section id="result-view" hidden>
+        <section id="result" aria-live="polite"></section>
+        <p id="record-status" role="status"></p>
+        <button id="retry" type="button" hidden>Retry recording</button>
+        <button id="back" type="button" class="secondary">Back to my ballot</button>
+      </section>
     </main>
   </body>
 </html>
